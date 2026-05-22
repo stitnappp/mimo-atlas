@@ -1,0 +1,43 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mimo-atlas"
+version = "0.1.0"
+description = "Multi-Agent Knowledge & Content Platform powered by Xiaomi MiMo"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+authors = [{ name = "MORVO" }]
+keywords = ["ai", "multi-agent", "content", "research", "knowledge", "mimo", "xiaomi"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+dependencies = [
+    "httpx>=0.27",
+    "pydantic>=2.5",
+    "rich>=13.7",
+    "typer>=0.12",
+    "pyyaml>=6.0",
+    "jinja2>=3.1",
+    "aiofiles>=23.2",
+    "beautifulsoup4>=4.12",
+    "markdown>=3.5",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "pytest-asyncio>=0.23", "ruff>=0.3"]
+
+[project.scripts]
+mimo-atlas = "mimo_atlas.cli:app"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"

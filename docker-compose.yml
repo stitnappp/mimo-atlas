@@ -1,0 +1,10 @@
+version: "3.8"
+services:
+  mimo-atlas:
+    build: .
+    environment:
+      - MIMO_API_KEY=\${MIMO_API_KEY}
+    volumes:
+      - ./:/workspace
+    working_dir: /workspace
+    command: create "AI agents in production" --languages "Chinese,Japanese"

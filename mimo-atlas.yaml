@@ -1,0 +1,1 @@
+# MiMo Atlas Configuration\napi_key: ""\nbase_url: "https://api.xiaomimimo.com/v1"\ndefault_model: "mimo-v2.5-pro"\n\npipeline:\n  max_concurrent_agents: 4\n  content_depth: "comprehensive"\n  output_formats: ["markdown", "html"]\n

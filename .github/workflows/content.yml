@@ -1,0 +1,40 @@
+name: MiMo Atlas Content Pipeline
+
+on:
+  workflow_dispatch:
+    inputs:
+      topic:
+        description: "Content topic"
+        required: true
+      languages:
+        description: "Translation languages (comma-separated)"
+        default: ""
+      audience:
+        description: "Target audience"
+        default: "general"
+
+jobs:
+  create-content:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e .
+      - name: Generate Content
+        env:
+          MIMO_API_KEY: ${{ secrets.MIMO_API_KEY }}
+        run: |
+          LANG_FLAG=""
+          if [ -n "${{ github.event.inputs.languages }}" ]; then
+            LANG_FLAG="--languages ${{ github.event.inputs.languages }}"
+          fi
+          mimo-atlas create "${{ github.event.inputs.topic }}" \
+            --audience "${{ github.event.inputs.audience }}" \
+            $LANG_FLAG \
+            --output article.md
+      - uses: actions/upload-artifact@v4
+        with:
+          name: generated-content
+          path: "*.md"
